@@ -45,6 +45,13 @@ class Network:
         except: 
             print("==LOG ERROR==")
             return 0
+    def predict(self,inputs):
+        output = np.array([])
+        for i in range(len(self.layers)-1):
+            if i==0:output = self.sigmoid(self.forwardProp(self.weights[i],inputs,self.bias[i]))
+            else: output = self.sigmoid(self.forwardProp(self.weights[i],output,self.bias[i]))
+        return output
+
     def trainModel(self,epochs):
         try:
             oneN = np.array([[1 for i in range(len(self.Y[0]))]]).transpose()
@@ -82,10 +89,10 @@ class Network:
 
 def main():
     xor = [[0,0,0],[0,1,1],[1,0,1],[1,1,0]]
-
     network = Network([2,2,1],xor,True)
+
     network.initializeParameters()
     network.setLearningRate(1)
-    weights = network.trainModel(10000)
-    print(weights)
+    network.trainModel(10000)
+    print(network.predict(np.array([[0],[1]])))
 main()
