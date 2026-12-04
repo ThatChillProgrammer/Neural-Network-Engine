@@ -1,10 +1,12 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 class Network:
-    def __init__(self,layers,data,isNormal=False) -> None:
+    def __init__(self,layers,inputs,outputs,isNormal=False) -> None:
         self.isNormal = isNormal
         self.layers = layers
-        self.data = data
+        self.inputs = inputs
+        self.outputs = outputs
         self.learningRate=None
         self.X=np.array([])
         self.Y=np.array([])
@@ -12,10 +14,10 @@ class Network:
         self.bias=[]
         self.rand=np.random.default_rng()
     def __dataprep(self):
-        self.X,self.Y = np.zeros((len(self.data),len(self.data[0])-1)),np.zeros((1,len(self.data)))
+        self.X,self.Y = np.zeros((len(self.inputs),len(self.inputs[0]))),np.zeros((len(self.outputs),len(self.outputs[0])))
         try:
-            self.X=np.array(self.data)[:,0:-1].transpose()
-            self.Y = np.array(self.data)[:,-1:].transpose()
+            self.X=np.array(self.inputs).transpose()
+            self.Y = np.array(self.outputs).transpose()
         except: 
             print("==DATAPREP ERROR==\n====Check Data====")
             return 0
@@ -88,11 +90,25 @@ class Network:
 
 
 def main():
-    xor = [[0,0,0],[0,1,1],[1,0,1],[1,1,0]]
-    network = Network([2,2,1],xor,True)
+    #hunger,energy,thirst
+    #goEat,Sleep,goDrink
+    inputs = [[0,0,0],[1,0,0],[1,1,0],[1,1,1],[0,1,0,],[0,0,1]]
+    outputs = [[1,1,1],[0,1,1],[0,0,1],[0,0,0],[1,0,1],[1,1,0]]
+    network = Network([3,12,6,3],inputs,outputs,True)
 
     network.initializeParameters()
-    network.setLearningRate(1)
+    network.setLearningRate(0.1)
     network.trainModel(10000)
-    print(network.predict(np.array([[0],[1]])))
+    
+    #[0,1,1]
+    #[1,0,0]
+    prediction = network.predict(np.array([[0],[1],[1]]))
+
+    print('\n')
+    for i in prediction:
+        for j in i:
+            if j > 0.5:
+                print("1")
+            else:
+                print("0")
 main()
