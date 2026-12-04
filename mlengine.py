@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 class Network:
     def __init__(self,layers,inputs,outputs,isNormal=False) -> None:
@@ -53,7 +52,8 @@ class Network:
             if i==0:output = self.sigmoid(self.forwardProp(self.weights[i],inputs,self.bias[i]))
             else: output = self.sigmoid(self.forwardProp(self.weights[i],output,self.bias[i]))
         return output
-
+    def softmax(self,output):
+        print((np.e**output)/np.sum(np.e**output))
     def trainModel(self,epochs):
         try:
             oneN = np.array([[1 for i in range(len(self.Y[0]))]]).transpose()
@@ -78,7 +78,6 @@ class Network:
             return self.weights
         except:
             "==TRAINING ERROR=="
-
     def initializeParameters(self):
         self.weights,self.bias = [],[]
         for i in range(1,len(self.layers)):
@@ -87,8 +86,7 @@ class Network:
         self.__dataprep()
 
 
-
-
+"""
 def main():
     #hunger,energy,thirst
     #goEat,Sleep,goDrink
@@ -100,15 +98,9 @@ def main():
     network.setLearningRate(0.1)
     network.trainModel(10000)
     
-    #[0,1,1]
-    #[1,0,0]
+    #input:[0,1,1] | expected output:[1,0,0]
     prediction = network.predict(np.array([[0],[1],[1]]))
+    network.softmax(prediction)
 
-    print('\n')
-    for i in prediction:
-        for j in i:
-            if j > 0.5:
-                print("1")
-            else:
-                print("0")
 main()
+"""

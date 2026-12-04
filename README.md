@@ -7,6 +7,7 @@ A lightweight, fully connected neural network engine built from scratch in Pytho
 - Configurable network depth and layer sizes
 - Random weight initialization and zero-initialized biases
 - Sigmoid activation
+- SoftMax activation
 - Dynamic forward propagation and backpropagation
 - Binary cross-entropy loss
 - Full-batch gradient descent
@@ -17,12 +18,13 @@ A lightweight, fully connected neural network engine built from scratch in Pytho
 ## Installation
 
 ```bash
-pip install numpy matplotlib
+pip install numpy
 ```
 
 ## Usage
 
 ```python
+#==Example Usage==
 # Input features: hunger, energy, thirst levels
 inputs = [[0,0,0], [1,0,0], [1,1,0], [1,1,1], [0,1,0], [0,0,1]]
 
