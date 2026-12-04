@@ -86,21 +86,3 @@ class Network:
         self.__dataprep()
 
 
-"""
-def main():
-    #hunger,energy,thirst
-    #goEat,Sleep,goDrink
-    inputs = [[0,0,0],[1,0,0],[1,1,0],[1,1,1],[0,1,0,],[0,0,1]]
-    outputs = [[1,1,1],[0,1,1],[0,0,1],[0,0,0],[1,0,1],[1,1,0]]
-    network = Network([3,12,6,3],inputs,outputs,True)
-
-    network.initializeParameters()
-    network.setLearningRate(0.1)
-    network.trainModel(10000)
-    
-    #input:[0,1,1] | expected output:[1,0,0]
-    prediction = network.predict(np.array([[0],[1],[1]]))
-    network.softmax(prediction)
-
-main()
-"""

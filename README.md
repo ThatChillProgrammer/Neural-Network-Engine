@@ -37,16 +37,11 @@ network.setLearningRate(0.1)
 network.trainModel(10000)
 
 prediction = network.predict(np.array([[0], [1], [1]]))
-print(prediction > 0.5)
+softMaxPrediction = network.softmax(prediction)
+print(softMaxPrediction)
 ```
 
 The architecture `[3, 12, 6, 3]` represents three input neurons, two hidden layers with 12 and 6 neurons, and three output neurons. Training observations are supplied as rows; prediction inputs use columns. Predictions are raw sigmoid scores, which can be thresholded for binary classification.
-
-## Run
-
-```bash
-python main.py
-```
 
 ## Future Improvements
 
