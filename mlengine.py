@@ -40,6 +40,10 @@ class Network:
         return n-alpha*nd
     def __averageCost(self,Yprime):
         try:
+            Yprime = np.where(Yprime == 0, 10**(-7), Yprime)
+            Yprime = np.where(Yprime == 1, 1-10**(-7), Yprime)
+            self.Y = np.where(self.Y == 0, 10**(-7), self.Y)
+            self.Y = np.where(self.Y == 1, 1-10**(-7), self.Y)
             L=-(self.Y*np.log(Yprime)+(1-self.Y)*np.log(1-Yprime))
             j = np.sum(L)
             return j/len(Yprime[0])
@@ -53,7 +57,7 @@ class Network:
             else: output = self.sigmoid(self.forwardProp(self.weights[i],output,self.bias[i]))
         return output
     def softmax(self,output):
-        print((np.e**output)/np.sum(np.e**output))
+        return (np.e**output)/np.sum(np.e**output)
     def trainModel(self,epochs):
         try:
             oneN = np.array([[1 for i in range(len(self.Y[0]))]]).transpose()
@@ -61,7 +65,7 @@ class Network:
                 allAs=[self.sigmoid(self.forwardProp(self.weights[0],self.X,self.bias[0]))]
                 for i in range(1,len(self.layers)-1):
                     allAs.append(self.sigmoid(self.forwardProp(self.weights[i],allAs[i-1],self.bias[i])))
-                print(self.__averageCost(allAs[-1]))
+                print(f"{rounds}: ",self.__averageCost(allAs[-1]))
                 d=self.__layerError(allAs[-1])
                 dW,dB=[],[]
                 for i in range(len(self.layers)-1):
